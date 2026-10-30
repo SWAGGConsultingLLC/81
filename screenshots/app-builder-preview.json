@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "GOS Signal Finder",
+      "hasCanvas": false,
+      "bodyTextLen": 2399,
+      "bodyTextHash": "2329940ec992103fa9fd84b88c415ad435e763d961041807ae260a51991145a4",
+      "bodyTextPrefix": "81 CANON GOS Signal Finder spends a token. Matthew, Mark, Luke, ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "GOS Signal Finder",
+      "hasCanvas": false,
+      "bodyTextLen": 2399,
+      "bodyTextHash": "2329940ec992103fa9fd84b88c415ad435e763d961041807ae260a51991145a4",
+      "bodyTextPrefix": "81 CANON GOS Signal Finder spends a token. Matthew, Mark, Luke, ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
