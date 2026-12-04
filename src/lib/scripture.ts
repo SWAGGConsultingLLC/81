@@ -6,6 +6,8 @@ export type VerseHit = {
   kind: "verse";
   n: number;
   part: number;
+  partTitle: string;
+  partCount: number;
   chapter: number;
   verse: number;
   text: string;
@@ -20,7 +22,16 @@ export function searchBook(n: number, book: BookText, needle: string, limit: num
       for (let verse = 0; verse < verses.length && hits.length < limit; verse += 1) {
         const text = verses[verse]!;
         if (text.toLowerCase().includes(needle)) {
-          hits.push({ kind: "verse", n, part, chapter: chapter + 1, verse: verse + 1, text });
+          hits.push({
+            kind: "verse",
+            n,
+            part,
+            partTitle: section.title,
+            partCount: book.parts.length,
+            chapter: chapter + 1,
+            verse: verse + 1,
+            text,
+          });
         }
       }
     }

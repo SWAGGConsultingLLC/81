@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CanonRouteImport } from './routes/canon'
+import { Route as BooksBookSlugIndexRouteImport } from './routes/books/$bookSlug/index'
+import { Route as BooksBookSlugChapterRouteImport } from './routes/books/$bookSlug/$chapter'
+import { Route as BooksBookSlugPartSlugChapterRouteImport } from './routes/books/$bookSlug/$partSlug/$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanonRoute = CanonRouteImport.update({
+  id: '/canon',
+  path: '/canon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksBookSlugIndexRoute = BooksBookSlugIndexRouteImport.update({
+  id: '/books/$bookSlug/',
+  path: '/books/$bookSlug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksBookSlugChapterRoute = BooksBookSlugChapterRouteImport.update({
+  id: '/books/$bookSlug/$chapter',
+  path: '/books/$bookSlug/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksBookSlugPartSlugChapterRoute =
+  BooksBookSlugPartSlugChapterRouteImport.update({
+    id: '/books/$bookSlug/$partSlug/$chapter',
+    path: '/books/$bookSlug/$partSlug/$chapter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/canon': typeof CanonRoute
+  '/books/$bookSlug/$chapter': typeof BooksBookSlugChapterRoute
+  '/books/$bookSlug/': typeof BooksBookSlugIndexRoute
+  '/books/$bookSlug/$partSlug/$chapter': typeof BooksBookSlugPartSlugChapterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/canon': typeof CanonRoute
+  '/books/$bookSlug/$chapter': typeof BooksBookSlugChapterRoute
+  '/books/$bookSlug': typeof BooksBookSlugIndexRoute
+  '/books/$bookSlug/$partSlug/$chapter': typeof BooksBookSlugPartSlugChapterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/canon': typeof CanonRoute
+  '/books/$bookSlug/$chapter': typeof BooksBookSlugChapterRoute
+  '/books/$bookSlug/': typeof BooksBookSlugIndexRoute
+  '/books/$bookSlug/$partSlug/$chapter': typeof BooksBookSlugPartSlugChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/canon'
+    | '/books/$bookSlug/$chapter'
+    | '/books/$bookSlug/'
+    | '/books/$bookSlug/$partSlug/$chapter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/canon'
+    | '/books/$bookSlug/$chapter'
+    | '/books/$bookSlug'
+    | '/books/$bookSlug/$partSlug/$chapter'
+  id:
+    | '__root__'
+    | '/'
+    | '/canon'
+    | '/books/$bookSlug/$chapter'
+    | '/books/$bookSlug/'
+    | '/books/$bookSlug/$partSlug/$chapter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CanonRoute: typeof CanonRoute
+  BooksBookSlugChapterRoute: typeof BooksBookSlugChapterRoute
+  BooksBookSlugIndexRoute: typeof BooksBookSlugIndexRoute
+  BooksBookSlugPartSlugChapterRoute: typeof BooksBookSlugPartSlugChapterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canon': {
+      id: '/canon'
+      path: '/canon'
+      fullPath: '/canon'
+      preLoaderRoute: typeof CanonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$bookSlug/': {
+      id: '/books/$bookSlug/'
+      path: '/books/$bookSlug'
+      fullPath: '/books/$bookSlug/'
+      preLoaderRoute: typeof BooksBookSlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$bookSlug/$chapter': {
+      id: '/books/$bookSlug/$chapter'
+      path: '/books/$bookSlug/$chapter'
+      fullPath: '/books/$bookSlug/$chapter'
+      preLoaderRoute: typeof BooksBookSlugChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$bookSlug/$partSlug/$chapter': {
+      id: '/books/$bookSlug/$partSlug/$chapter'
+      path: '/books/$bookSlug/$partSlug/$chapter'
+      fullPath: '/books/$bookSlug/$partSlug/$chapter'
+      preLoaderRoute: typeof BooksBookSlugPartSlugChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CanonRoute: CanonRoute,
+  BooksBookSlugChapterRoute: BooksBookSlugChapterRoute,
+  BooksBookSlugIndexRoute: BooksBookSlugIndexRoute,
+  BooksBookSlugPartSlugChapterRoute: BooksBookSlugPartSlugChapterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

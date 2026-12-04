@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { CANON, DIVISIONS, type Book, type Division } from "@/lib/canon";
+import { CANON, DIVISIONS, type Division } from "@/lib/canon";
 import { noteCanonRead, recentCanonReads, type CanonRead } from "@/lib/canon-log";
 import { searchBook, type BookText, type VerseHit } from "@/lib/scripture";
+import { bookPath, chapterPath } from "@/lib/canon-paths";
 
 type Place = { part: number; chapter: number; verse: number };
 
@@ -103,11 +104,6 @@ export function SignalFinder() {
   const section = text?.parts[place.part] ?? text?.parts[0];
   const verses = section?.chapters[(place.chapter || 1) - 1] ?? [];
 
-  function showBook(book: Book) {
-    setOpenId(book.n);
-    setPlace({ part: 0, chapter: 1, verse: 0 });
-  }
-
   function showVerse(hit: VerseHit) {
     setOpenId(hit.n);
     setPlace({ part: hit.part, chapter: hit.chapter, verse: hit.verse });
@@ -185,16 +181,26 @@ export function SignalFinder() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 py-5 sm:px-6">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-seal uppercase">Bible</p>
-            <h1 className="font-display text-4xl leading-none sm:text-5xl">81 Canon</h1>
-            <p className="mt-2 max-w-md text-sm text-parchment/80">The broader canon, read here for nothing.</p>
+            <h1 className="font-display text-4xl leading-none sm:text-5xl">81 Canon Bible</h1>
+            <p className="mt-2 max-w-md text-sm text-parchment/80">
+              The Ethiopian Orthodox broader canon, read here for nothing.
+            </p>
           </div>
           <div className="flex flex-col items-end gap-3">
-            <a
-              href="https://swaggconsultingllc.github.io/BaileyOS-/landing-stone/"
-              className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4 text-sm font-semibold"
-            >
-              Back
-            </a>
+            <nav className="flex flex-wrap justify-end gap-2" aria-label="Primary navigation">
+              <a
+                href="/canon"
+                className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4 text-sm font-semibold"
+              >
+                Canon guide
+              </a>
+              <a
+                href="https://swaggconsultingllc.github.io/BaileyOS-/landing-stone/"
+                className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4 text-sm font-semibold"
+              >
+                Back
+              </a>
+            </nav>
             <p className="font-display text-3xl leading-none">$0.00</p>
           </div>
         </div>
@@ -204,7 +210,7 @@ export function SignalFinder() {
         <section className="order-2 grid content-start gap-4 lg:order-1" aria-label="Canon shelf">
           <div className="flex gap-2 overflow-x-auto pb-1">
             <Chip pressed={division === "All"} onClick={() => setDivision("All")}>
-              All 81
+              Canon index: 81
             </Chip>
             {DIVISIONS.map((item) => (
               <Chip key={item} pressed={division === item} onClick={() => setDivision(item)}>
@@ -215,9 +221,8 @@ export function SignalFinder() {
           <ol className="grid gap-1">
             {shelf.map((book) => (
               <li key={book.n}>
-                <button
-                  type="button"
-                  onClick={() => showBook(book)}
+                <a
+                  href={bookPath(book)}
                   aria-current={book.n === open.n ? "true" : undefined}
                   className={cx(
                     "flex min-h-11 w-full items-baseline gap-3 rounded-xl px-3 py-2 text-left",
@@ -226,10 +231,15 @@ export function SignalFinder() {
                 >
                   <span className="w-8 shrink-0 text-sm tabular-nums opacity-70">{book.n}</span>
                   <span className="font-display text-lg leading-tight">{book.name}</span>
-                  <span className={cx("ml-auto shrink-0 text-xs font-semibold", book.n === open.n ? "text-parchment" : "text-seal")}>
+                  <span
+                    className={cx(
+                      "ml-auto shrink-0 text-xs font-semibold",
+                      book.n === open.n ? "text-parchment" : "text-seal",
+                    )}
+                  >
                     {book.division}
                   </span>
-                </button>
+                </a>
               </li>
             ))}
           </ol>
@@ -245,7 +255,8 @@ export function SignalFinder() {
             {loading ? <p className="mt-4 text-sm">Opening the book…</p> : null}
             {missing ? (
               <p className="mt-4 text-sm">
-                No public-domain English text is on this shelf for this book. The line above is only a description.
+                No public-domain English text is on this shelf for this book. The line above is only
+                a description.
               </p>
             ) : null}
             {text && section ? (
@@ -256,7 +267,9 @@ export function SignalFinder() {
                       Part
                       <select
                         value={place.part}
-                        onChange={(event) => setPlace({ part: Number(event.target.value), chapter: 1, verse: 0 })}
+                        onChange={(event) =>
+                          setPlace({ part: Number(event.target.value), chapter: 1, verse: 0 })
+                        }
                         className="min-h-11 rounded-xl bg-parchment px-3 text-sm"
                       >
                         {text.parts.map((item, index) => (
@@ -271,7 +284,13 @@ export function SignalFinder() {
                     Chapter
                     <select
                       value={place.chapter}
-                      onChange={(event) => setPlace({ part: place.part, chapter: Number(event.target.value), verse: 0 })}
+                      onChange={(event) =>
+                        setPlace({
+                          part: place.part,
+                          chapter: Number(event.target.value),
+                          verse: 0,
+                        })
+                      }
                       className="min-h-11 rounded-xl bg-parchment px-3 text-sm"
                     >
                       {section.chapters.map((_, index) => (
@@ -288,6 +307,12 @@ export function SignalFinder() {
                   >
                     Download
                   </button>
+                  <a
+                    href={`${chapterPath(open, section.title, text.parts.length, place.chapter)}#chapter-text`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-ink px-4 text-sm font-semibold"
+                  >
+                    Reading page
+                  </a>
                 </div>
                 <div className="mt-4 max-h-[28rem] overflow-y-auto pr-1">
                   {verses.map((line, index) => {
@@ -299,7 +324,9 @@ export function SignalFinder() {
                         ref={marked ? verseRef : undefined}
                         className={cx("mb-2 text-base leading-relaxed", marked && "bg-parchment")}
                       >
-                        <span className="mr-2 text-xs font-semibold text-seal tabular-nums">{verse}</span>
+                        <span className="mr-2 text-xs font-semibold text-seal tabular-nums">
+                          {verse}
+                        </span>
                         {line}
                       </p>
                     );
@@ -319,8 +346,11 @@ export function SignalFinder() {
                 const named = CANON.find((item) => item.n === row.book);
                 return (
                   <li key={`${row.created_at}-${row.book}-${row.chapter}`} className="text-sm">
-                    <span className="font-semibold">{named?.name ?? `Book ${row.book}`}</span> {row.chapter}
-                    <span className="ml-2 text-xs text-muted">{new Date(row.created_at).toLocaleString()}</span>
+                    <span className="font-semibold">{named?.name ?? `Book ${row.book}`}</span>{" "}
+                    {row.chapter}
+                    <span className="ml-2 text-xs text-muted">
+                      {new Date(row.created_at).toLocaleString()}
+                    </span>
                   </li>
                 );
               })}
@@ -366,23 +396,36 @@ export function SignalFinder() {
                     if (hit.kind === "book") {
                       return (
                         <li key={`book-${hit.n}`}>
-                          <button type="button" onClick={() => book && showBook(book)} className="min-h-11 w-full rounded-xl px-3 py-2 text-left hover:bg-parchment">
+                          <a
+                            href={book ? bookPath(book) : "/canon"}
+                            className="block min-h-11 w-full rounded-xl px-3 py-2 text-left hover:bg-parchment"
+                          >
                             <span className="font-semibold">
                               {hit.n}. {book?.name}
                             </span>
-                            <span className="mt-0.5 block text-sm text-muted">Named on the shelf. No full text loaded.</span>
-                          </button>
+                            <span className="mt-0.5 block text-sm text-muted">
+                              Named on the shelf. Open its canon entry and source status.
+                            </span>
+                          </a>
                         </li>
                       );
                     }
                     return (
                       <li key={`${hit.n}-${hit.part}-${hit.chapter}-${hit.verse}`}>
-                        <button type="button" onClick={() => showVerse(hit)} className="min-h-11 w-full rounded-xl px-3 py-2 text-left hover:bg-parchment">
+                        <a
+                          href={
+                            book
+                              ? `${chapterPath(book, hit.partTitle, hit.partCount, hit.chapter)}#verse-${hit.verse}`
+                              : "/canon"
+                          }
+                          className="block min-h-11 w-full rounded-xl px-3 py-2 text-left hover:bg-parchment"
+                        >
                           <span className="font-semibold">
-                            {book?.name} {hit.chapter}:{hit.verse}
+                            {hit.partCount > 1 ? hit.partTitle : book?.name} {hit.chapter}:
+                            {hit.verse}
                           </span>
                           <span className="mt-0.5 block text-sm text-muted">{hit.text}</span>
-                        </button>
+                        </a>
                       </li>
                     );
                   })}
