@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Breadcrumbs, ReadingShell } from "@/components/reading-page";
+import { Breadcrumbs, ReadingShell, ShelfStatusLabel } from "@/components/reading-page";
 import { CANON, type Book } from "@/lib/canon";
 import { absoluteUrl, bookPath, chapterPath, slugify } from "@/lib/canon-paths";
 import { getBookSummary, type BookSummary } from "@/lib/read-text";
+import { shelfTextStatus } from "@/lib/text-status";
 
 type LoaderData = { book: Book; text: BookSummary | null };
 
@@ -49,7 +50,10 @@ function BookPage() {
           <p className="text-xs font-semibold tracking-[0.16em] text-seal uppercase">
             {book.division} · book {book.n}
           </p>
-          <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">{book.name}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-4xl leading-tight sm:text-5xl">{book.name}</h1>
+            {text ? <ShelfStatusLabel status={shelfTextStatus(text.note)} /> : null}
+          </div>
           <p className="mt-4 text-base leading-relaxed text-muted">{book.about}</p>
         </header>
 
