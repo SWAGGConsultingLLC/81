@@ -1,4 +1,13 @@
 import type { ReactNode } from "react";
+import { SWAGG_HOME_URL, type ShelfStatus } from "@/lib/text-status";
+
+export function ShelfStatusLabel({ status }: { status: ShelfStatus }) {
+  return (
+    <span className="inline-flex min-h-7 items-center rounded-full border border-line px-2 text-[0.7rem] font-semibold tracking-[0.12em] uppercase">
+      {status}
+    </span>
+  );
+}
 
 export function ReadingShell({ children }: { children: ReactNode }) {
   return (
@@ -30,6 +39,12 @@ export function ReadingShell({ children }: { children: ReactNode }) {
               className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4"
             >
               All books
+            </a>
+            <a
+              href={SWAGG_HOME_URL}
+              className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4"
+            >
+              SWAGG Consulting
             </a>
           </nav>
         </div>

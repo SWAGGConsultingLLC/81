@@ -1,7 +1,8 @@
-import { Breadcrumbs, ReadingShell } from "@/components/reading-page";
+import { Breadcrumbs, ReadingShell, ShelfStatusLabel } from "@/components/reading-page";
 import type { Book } from "@/lib/canon";
 import { bookPath, chapterPath } from "@/lib/canon-paths";
 import type { ChapterContent } from "@/lib/read-text";
+import { shelfTextStatus } from "@/lib/text-status";
 
 export function ChapterPage({ book, content }: { book: Book; content: ChapterContent }) {
   const part = content.parts[content.partIndex]!;
@@ -41,7 +42,10 @@ export function ChapterPage({ book, content }: { book: Book; content: ChapterCon
             <p className="text-xs font-semibold tracking-[0.16em] text-seal uppercase">
               {book.division} · book {book.n}
             </p>
-            <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <h1 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
+              <ShelfStatusLabel status={shelfTextStatus(content.note)} />
+            </div>
           </header>
           <nav
             className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3 text-sm font-semibold"

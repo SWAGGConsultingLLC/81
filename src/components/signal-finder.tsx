@@ -3,6 +3,8 @@ import { CANON, DIVISIONS, type Division } from "@/lib/canon";
 import { noteCanonRead, recentCanonReads, type CanonRead } from "@/lib/canon-log";
 import { searchBook, type BookText, type VerseHit } from "@/lib/scripture";
 import { bookPath, chapterPath } from "@/lib/canon-paths";
+import { ShelfStatusLabel } from "@/components/reading-page";
+import { SWAGG_HOME_URL, shelfTextStatus } from "@/lib/text-status";
 
 type Place = { part: number; chapter: number; verse: number };
 
@@ -195,10 +197,10 @@ export function SignalFinder() {
                 Canon guide
               </a>
               <a
-                href="https://swaggconsultingllc.github.io/BaileyOS-/landing-stone/"
+                href={SWAGG_HOME_URL}
                 className="inline-flex min-h-11 items-center rounded-full border border-parchment/40 px-4 text-sm font-semibold"
               >
-                Back
+                SWAGG Consulting
               </a>
             </nav>
             <p className="font-display text-3xl leading-none">$0.00</p>
@@ -250,7 +252,10 @@ export function SignalFinder() {
             <p className="text-xs font-semibold tracking-[0.16em] text-seal uppercase">
               {open.division} · book {open.n}
             </p>
-            <h2 className="mt-1 font-display text-4xl">{open.name}</h2>
+            <div className="mt-1 flex flex-wrap items-center gap-3">
+              <h2 className="font-display text-4xl">{open.name}</h2>
+              {text ? <ShelfStatusLabel status={shelfTextStatus(text.note)} /> : null}
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">{open.about}</p>
             {loading ? <p className="mt-4 text-sm">Opening the book…</p> : null}
             {missing ? (
