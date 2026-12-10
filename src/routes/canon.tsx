@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs, ReadingShell } from "@/components/reading-page";
 import { CANON, DIVISIONS } from "@/lib/canon";
 import { absoluteUrl, bookPath } from "@/lib/canon-paths";
+import { canonGuideLd, jsonLdScript } from "@/lib/jsonld";
 
 const DESCRIPTION =
   "Explore the 81-book Ethiopian Orthodox Bible canon, understand how combined books are counted, and read available public-domain English texts online.";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/canon")({
       { name: "robots", content: "index,follow" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/canon") }],
+    scripts: [jsonLdScript(canonGuideLd())],
   }),
   component: CanonGuide,
 });

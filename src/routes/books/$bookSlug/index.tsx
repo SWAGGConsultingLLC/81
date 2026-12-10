@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, ReadingShell, ShelfStatusLabel } from "@/components/reading-page";
 import { CANON, type Book } from "@/lib/canon";
 import { absoluteUrl, bookPath, chapterPath, slugify } from "@/lib/canon-paths";
+import { bookLd, jsonLdScript } from "@/lib/jsonld";
 import { getBookSummary, type BookSummary } from "@/lib/read-text";
 import { shelfTextStatus } from "@/lib/text-status";
 
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/books/$bookSlug/")({
         { name: "robots", content: text ? "index,follow" : "noindex,follow" },
       ],
       links: [{ rel: "canonical", href: absoluteUrl(bookPath(book)) }],
+      scripts: text ? [jsonLdScript(bookLd(book, description))] : [],
     };
   },
   component: BookPage,

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SignalFinder } from "@/components/signal-finder";
 import { absoluteUrl } from "@/lib/canon-paths";
+import { jsonLdScript, websiteLd } from "@/lib/jsonld";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/")({
       { name: "robots", content: "index,follow" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/") }],
+    scripts: [jsonLdScript(websiteLd())],
   }),
   component: Home,
 });
