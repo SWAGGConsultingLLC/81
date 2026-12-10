@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CANON, DIVISIONS, type Division } from "@/lib/canon";
-import { noteCanonRead, recentCanonReads, type CanonRead } from "@/lib/canon-log";
+import { noteCanonRead, recentCanonReads } from "@/lib/canon-log";
 import { searchBook, type BookText, type VerseHit } from "@/lib/scripture";
 import { bookPath, chapterPath } from "@/lib/canon-paths";
 import { ShelfStatusLabel } from "@/components/reading-page";
@@ -23,7 +23,6 @@ export function SignalFinder() {
   const [hits, setHits] = useState<Array<VerseHit | { kind: "book"; n: number }> | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
-  const [reads, setReads] = useState<CanonRead[]>([]);
   const cache = useRef(new Map<number, BookText | null>());
   const verseRef = useRef<HTMLParagraphElement | null>(null);
   const logged = useRef<string | null>(null);
@@ -39,7 +38,6 @@ export function SignalFinder() {
       const part = last?.part ?? 0;
       logged.current = `${book}:${part}:${chapter}`;
       ready.current = true;
-      setReads(rows);
       setOpenId(book);
       setPlace({ part, chapter, verse: 0 });
     });
@@ -53,14 +51,7 @@ export function SignalFinder() {
     const key = `${openId}:${place.part}:${place.chapter}`;
     if (key === logged.current) return;
     logged.current = key;
-    let cancel = false;
-    void noteCanonRead(openId, place.part, place.chapter).then(async () => {
-      const rows = await recentCanonReads();
-      if (!cancel) setReads(rows);
-    });
-    return () => {
-      cancel = true;
-    };
+    void noteCanonRead(openId, place.part, place.chapter);
   }, [openId, place.part, place.chapter]);
 
   useEffect(() => {
@@ -342,25 +333,6 @@ export function SignalFinder() {
               </>
             ) : null}
           </article>
-
-          <section className="rounded-3xl bg-card p-5 shadow-card" aria-label="Reading log">
-            <h2 className="font-display text-2xl">Log</h2>
-            <p className="mt-1 text-sm text-muted">Opens again on the last chapter. $0.00.</p>
-            <ul className="mt-3 grid gap-1">
-              {reads.map((row) => {
-                const named = CANON.find((item) => item.n === row.book);
-                return (
-                  <li key={`${row.created_at}-${row.book}-${row.chapter}`} className="text-sm">
-                    <span className="font-semibold">{named?.name ?? `Book ${row.book}`}</span>{" "}
-                    {row.chapter}
-                    <span className="ml-2 text-xs text-muted">
-                      {new Date(row.created_at).toLocaleString()}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
 
           <section className="rounded-3xl bg-card p-5 shadow-card" aria-label="Search the canon">
             <h2 className="font-display text-2xl">Search</h2>

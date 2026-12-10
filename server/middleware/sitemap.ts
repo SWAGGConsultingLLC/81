@@ -29,13 +29,12 @@ export default function sitemapMiddleware(
   event: SitemapEvent,
   next: () => unknown | Promise<unknown>,
 ): unknown | Promise<unknown> {
-  if (
-    (event.req.method ?? "GET").toUpperCase() !== "GET" ||
-    event.url.pathname !== "/sitemap.xml"
-  ) {
+  const method = (event.req.method ?? "GET").toUpperCase();
+  if ((method !== "GET" && method !== "HEAD") || event.url.pathname !== "/sitemap.xml") {
     return next();
   }
-  return new Response(renderSitemap(), {
+  // HEAD gets the same status and headers as GET, with no body (monitors and some crawlers probe with HEAD).
+  return new Response(method === "HEAD" ? null : renderSitemap(), {
     headers: {
       "content-type": "application/xml; charset=utf-8",
       "cache-control": "public, max-age=3600",
