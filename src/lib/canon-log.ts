@@ -1,25 +1,18 @@
-const URL = "https://rxckxwdvhjszzuqsvxdk.supabase.co";
-const KEY = "sb_publishable_mB491R7--jxePQQnzQExtg_OF5bW2BD";
-
+/**
+ * Canon read logging is removed (Decision L, 2026-12-09).
+ *
+ * This module makes no network request and stores nothing: there is no transport, no endpoint,
+ * no database address or key, and no switch that can turn logging back on. noteCanonRead() does
+ * nothing and recentCanonReads() always returns an empty list. Existing rows in the old log table
+ * are left untouched (nothing is deleted). Bringing logging back needs a separately approved,
+ * disclosed, retention-limited design and a new review.
+ */
 export type CanonRead = { book: number; part: number; chapter: number; created_at: string };
 
-function headers(): HeadersInit {
-  return { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
-}
-
-export async function noteCanonRead(book: number, part: number, chapter: number): Promise<void> {
-  await fetch(`${URL}/rest/v1/canon_reads`, {
-    method: "POST",
-    headers: { ...headers(), Prefer: "return=minimal" },
-    body: JSON.stringify({ book, part, chapter }),
-  });
+export async function noteCanonRead(_book: number, _part: number, _chapter: number): Promise<void> {
+  // Intentionally empty: no network, no storage.
 }
 
 export async function recentCanonReads(): Promise<CanonRead[]> {
-  const res = await fetch(
-    `${URL}/rest/v1/canon_reads?select=book,part,chapter,created_at&order=created_at.desc&limit=8`,
-    { headers: headers() },
-  );
-  if (!res.ok) return [];
-  return (await res.json()) as CanonRead[];
+  return [];
 }

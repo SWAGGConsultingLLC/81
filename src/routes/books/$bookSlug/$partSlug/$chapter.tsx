@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ChapterPage } from "@/components/chapter-page";
 import { CANON, type Book } from "@/lib/canon";
 import { absoluteUrl, chapterPath, slugify } from "@/lib/canon-paths";
+import { chapterLd, jsonLdScript } from "@/lib/jsonld";
 import { getChapterContent, type ChapterContent } from "@/lib/read-text";
 
 type LoaderData = { book: Book; content: ChapterContent };
@@ -9,7 +10,7 @@ type LoaderData = { book: Book; content: ChapterContent };
 export const Route = createFileRoute("/books/$bookSlug/$partSlug/$chapter")({
   loader: async ({ params }): Promise<LoaderData> => {
     const book = CANON.find((item) => slugify(item.name) === params.bookSlug);
-    if (!book || !/^\d+$/.test(params.chapter)) throw notFound();
+    if (!book || !/^[1-9]\d*$/.test(params.chapter)) throw notFound();
     const summary = await getChapterContent({
       data: { n: book.n, part: 0, chapter: 1 },
     });
@@ -41,6 +42,9 @@ export const Route = createFileRoute("/books/$bookSlug/$partSlug/$chapter")({
           rel: "canonical",
           href: absoluteUrl(chapterPath(book, part.title, content.parts.length, content.chapter)),
         },
+      ],
+      scripts: [
+        jsonLdScript(chapterLd(book, part.title, content.parts.length, content.chapter, title)),
       ],
     };
   },
