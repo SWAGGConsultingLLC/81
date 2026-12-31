@@ -2,6 +2,7 @@ import { Breadcrumbs, ReadingShell, ShelfStatusLabel } from "@/components/readin
 import type { Book } from "@/lib/canon";
 import { bookPath, chapterPath } from "@/lib/canon-paths";
 import type { ChapterContent } from "@/lib/read-text";
+import { verseLabel, verseText } from "@/lib/scripture";
 import { shelfTextStatus } from "@/lib/text-status";
 
 export function ChapterPage({ book, content }: { book: Book; content: ChapterContent }) {
@@ -87,8 +88,10 @@ export function ChapterPage({ book, content }: { book: Book; content: ChapterCon
                   key={verse}
                   className="mb-3 scroll-mt-6 text-base leading-relaxed"
                 >
-                  <span className="mr-2 text-xs font-semibold text-seal tabular-nums">{verse}</span>
-                  {line}
+                  <span className="mr-2 text-xs font-semibold text-seal tabular-nums">
+                    {verseLabel(line, index)}
+                  </span>
+                  {verseText(line)}
                 </p>
               );
             })}

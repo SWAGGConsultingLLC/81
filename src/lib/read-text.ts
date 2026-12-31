@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import type { BookText } from "@/lib/scripture";
+import type { BookText, Verse } from "@/lib/scripture";
 
 export type PartSummary = {
   title: string;
@@ -15,7 +15,7 @@ export type BookSummary = {
 export type ChapterContent = BookSummary & {
   partIndex: number;
   chapter: number;
-  verses: string[];
+  verses: Verse[];
 };
 
 async function readBookText(n: number): Promise<BookText | null> {

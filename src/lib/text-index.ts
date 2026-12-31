@@ -24,6 +24,7 @@ export const TEXT_INDEX = [
   },
   { n: 11, parts: [["1 Chronicles", 29]] },
   { n: 12, parts: [["2 Chronicles", 36]] },
+  { n: 14, parts: [["Henok (1 Enoch)", 108]] },
   {
     n: 15,
     parts: [

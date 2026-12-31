@@ -70,9 +70,11 @@ function CanonGuide() {
           </h2>
           <div className="grid max-w-3xl gap-3 text-base leading-relaxed">
             <p>
-              The shelf lists all 81 canonical entries. Readable texts currently use the King James
-              Version, 1769, with the Apocrypha, which is public domain. Entries without a text
-              provide a description only; they are not represented as complete scripture texts.
+              The shelf lists all 81 canonical entries. Readable texts use public-domain English
+              editions, including the King James Version, 1769, with the Apocrypha, and R. H.
+              Charles’s 1913 translation of 1 Enoch. Each reading page identifies its source.
+              Entries without a text provide a description only; they are not represented as
+              complete scripture texts.
             </p>
             <p>
               The entry labeled Ezra (2nd) and Ezra Sutuel currently presents First and Second

@@ -10,6 +10,8 @@
     "nf3": "0.3.17"
   },
   "scripts": {
+    "predev": "node scripts/prepare-enoch.mjs",
+    "prebuild": "node scripts/prepare-enoch.mjs",
     "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8080",
     "build": "node scripts/with-app-env.mjs vite build && npm run db:migrate",
     "db:migrate": "node scripts/migrate.mjs",

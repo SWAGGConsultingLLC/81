@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { CANON, DIVISIONS, type Division } from "@/lib/canon";
 import { noteCanonRead, recentCanonReads, type CanonRead } from "@/lib/canon-log";
-import { searchBook, type BookText, type VerseHit } from "@/lib/scripture";
+import {
+  searchBook,
+  verseLabel,
+  verseText,
+  type BookText,
+  type VerseHit,
+} from "@/lib/scripture";
 import { bookPath, chapterPath } from "@/lib/canon-paths";
 import { ShelfStatusLabel } from "@/components/reading-page";
 import { SWAGG_HOME_URL, shelfTextStatus } from "@/lib/text-status";
@@ -119,7 +125,9 @@ export function SignalFinder() {
       if (text.parts.length > 1) lines.push(part.title, "");
       part.chapters.forEach((chapter, index) => {
         lines.push(`Chapter ${index + 1}`, "");
-        chapter.forEach((verse, verseIndex) => lines.push(`${verseIndex + 1} ${verse}`));
+        chapter.forEach((line, verseIndex) =>
+          lines.push(`${verseLabel(line, verseIndex)} ${verseText(line)}`),
+        );
         lines.push("");
       });
     }
@@ -330,9 +338,9 @@ export function SignalFinder() {
                         className={cx("mb-2 text-base leading-relaxed", marked && "bg-parchment")}
                       >
                         <span className="mr-2 text-xs font-semibold text-seal tabular-nums">
-                          {verse}
+                          {verseLabel(line, index)}
                         </span>
-                        {line}
+                        {verseText(line)}
                       </p>
                     );
                   })}
@@ -427,7 +435,7 @@ export function SignalFinder() {
                         >
                           <span className="font-semibold">
                             {hit.partCount > 1 ? hit.partTitle : book?.name} {hit.chapter}:
-                            {hit.verse}
+                            {hit.label}
                           </span>
                           <span className="mt-0.5 block text-sm text-muted">{hit.text}</span>
                         </a>

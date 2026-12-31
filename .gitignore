@@ -3,3 +3,4 @@ node_modules/
 .github_repo
 .env
 .env.*
+public/texts/14.json
