@@ -20,12 +20,19 @@ export const Route = createFileRoute("/books/$bookSlug/$chapter")({
     if (!loaderData) return {};
     const { book, content } = loaderData;
     const part = content.parts[content.partIndex]!;
+    const isHenok = book.n === 14;
     return {
       meta: [
-        { title: `${book.name} ${content.chapter} — 81 Canon Bible` },
+        {
+          title: isHenok
+            ? `Henok (1 Enoch) ${content.chapter} — Book of Enoch | 81 Canon Bible`
+            : `${book.name} ${content.chapter} — 81 Canon Bible`,
+        },
         {
           name: "description",
-          content: `Read ${book.name} chapter ${content.chapter} online. ${content.source}`,
+          content: isHenok
+            ? `Read Henok (1 Enoch) chapter ${content.chapter} online from R. H. Charles’s 1913 public-domain English translation in the 81 Canon Bible.`
+            : `Read ${book.name} chapter ${content.chapter} online in the 81-book Ethiopian Orthodox Bible canon.`,
         },
         { name: "robots", content: "index,follow" },
       ],

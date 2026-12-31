@@ -5,11 +5,11 @@ import { absoluteUrl } from "@/lib/canon-paths";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "81 Canon Bible — Ethiopian Orthodox Canon Online" },
+      { title: "81 Canon Bible — Read the Ethiopian Orthodox Bible Online" },
       {
         name: "description",
         content:
-          "Explore the 81-book Ethiopian Orthodox Bible canon and read available public-domain English texts free online, including the broader canon and Apocrypha.",
+          "Read the 81-book Ethiopian Orthodox Bible canon online, including Genesis, the Gospels, Henok (1 Enoch), the Apocrypha, and other public-domain English texts.",
       },
       { name: "robots", content: "index,follow" },
     ],

@@ -32,7 +32,7 @@ export const Route = createFileRoute("/books/$bookSlug/$partSlug/$chapter")({
         { title: `${title} — ${book.name} — 81 Canon Bible` },
         {
           name: "description",
-          content: `Read ${title} from ${book.name} online. ${content.source}`,
+          content: `Read ${title} from ${book.name} online in the 81-book Ethiopian Orthodox Bible canon.`,
         },
         { name: "robots", content: "index,follow" },
       ],
