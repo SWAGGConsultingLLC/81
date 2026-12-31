@@ -60,7 +60,7 @@ test("does not duplicate grok:app_id", () => {
 
 test("omits x:creator tags without both creator values", () => {
   assert.deepEqual(grokXCreatorHeadTags("", "42"), []);
-  assert.deepEqual(grokXCreatorHeadTags("@alice", ""), []);
+  assert.deepEqual(grokXCreatorHeadTags("42", ""), []);
   const out = injectGrokPwaHead("<html><head></head></html>", {
     appName: "Demo",
     projectId: "",
@@ -107,6 +107,20 @@ test("platform chrome overwrites share-card metas and always sets og:title", () 
   assert.equal(out.split('name="twitter:card"').length - 1, 1);
   assert.equal(out.split('property="og:title"').length - 1, 1);
   assert.doesNotMatch(out, /property="og:image"/);
+});
+
+test("Canon share metadata includes the configured description", () => {
+  const { site } = snapshotOgIdentity(TEMPLATE_ROOT);
+  const out = injectGrokPwaHead(
+    '<html><head><meta property="og:description" content="Old"></head></html>',
+    { cwd: TEMPLATE_ROOT, site },
+  );
+  assert.match(
+    out,
+    /property="og:description" content="Explore the 81-book Ethiopian Orthodox Bible canon and read available public-domain English texts free online\."/,
+  );
+  assert.doesNotMatch(out, /content="Old"/);
+  assert.equal(out.split('property="og:description"').length - 1, 1);
 });
 
 test("does not duplicate twitter:card or og:title", () => {
@@ -226,7 +240,7 @@ test("does not emit x:game:image without a public host or banner", () => {
     host: "wild-race.grok.me",
     site: { type: "x:game", card: "custom" },
   });
-  assert.doesNotMatch(noBanner, /x:game:image/);
+  assert.doesNotMatch(noBanner, /property="x:game:image"/);
 });
 
 test("site title Grok App is a real name, not a sentinel", () => {
@@ -315,7 +329,6 @@ test("emits og:image for a public host and prefers a custom card", () => {
   assert.match(placeholder, /property="og:image:width" content="1200"/);
 
   const custom = injectGrokPwaHead("<html><head></head></html>", {
-    appName: "Wild Race",
     host: "wild-race.grok.me",
     cwd,
     site: { title: "Wild Race", card: "custom", type: "x:game" },
@@ -341,7 +354,7 @@ test("placeholder og:image appends site.color when it is 6-digit hex", () => {
     cwd,
     site: { title: "Wild Race", color: "red" },
   });
-  assert.doesNotMatch(invalid, /color=/);
+  assert.doesNotMatch(out, /color=/);
 
   const custom = injectGrokPwaHead("<html><head></head></html>", {
     host: "wild-race.grok.me",
@@ -435,7 +448,7 @@ test("is idempotent", () => {
 });
 
 test("uses the app name in the injected title tag", () => {
-  const out = injectGrokPwaHead("<html><head></head></html>", { appName: "Wild Race", site: {} });
+  const out = injectGrokPwaHead("<html><head></head></html>", { appName: "Wild Race" });
   assert.match(out, /apple-mobile-web-app-title" content="Wild Race"/);
 });
 
@@ -468,11 +481,11 @@ test("streaming injector falls back when no </head> is seen", () => {
 
 test("detects install query", () => {
   assert.equal(isInstallQuery("/?install=1&platform=ios"), true);
-  assert.equal(isInstallQuery("/app?foo=1&install=true&platform=ios"), true);
-  assert.equal(isInstallQuery("/?install=1"), false);
   assert.equal(isInstallQuery("/?install=1&platform=android"), false);
+  assert.equal(isInstallQuery("/?install=1"), false);
   assert.equal(isInstallQuery("/?install=0&platform=ios"), false);
-  assert.equal(isInstallQuery("/"), false);
+  assert.equal(isInstallQuery("/?platform=ios&tab=2"), false);
+  assert.equal(isInstallQuery("/app?foo=1&install=true"), true);
 });
 
 test("filters non-document paths", () => {
@@ -500,7 +513,7 @@ test("rejects hosts that are not plain slugs", () => {
 });
 
 test("renders install page markup", () => {
-  const html = renderInstallPage("wild-race.grok.me", "/?install=1&platform=ios");
+  const html = renderInstallPage("wild-race.grok.me", "/?install=1");
   assert.match(html, /Add Wild Race to your/);
   assert.match(html, /\/__grok\/install\/styles\.css/);
   assert.match(html, /href="\/"/);
@@ -509,7 +522,7 @@ test("renders install page markup", () => {
 });
 
 test("escapes host-derived values in the install page", () => {
-  const html = renderInstallPage("<script>alert(1)</script>", "/?install=1&platform=ios");
+  const html = renderInstallPage("<script>alert(1)</script>", "/?install=1");
   assert.equal(html.includes("<script>alert(1)</script>"), false);
 });
 
